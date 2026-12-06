@@ -1,21 +1,24 @@
 [
   {
     "title": "NyaySutra AI",
-    "tagline": "Agentic RAG legal-research assistant for Indian advocates (team project with Suraj Madane)",
-    "description": "A secure, explainable legal-research assistant: agentic RAG over official bare acts and your own case files, where every answer is cited and every citation is checked against the source text.",
+    "tagline": "Agentic RAG legal-research assistant for Indian advocates (four-person team project)",
+    "description": "A secure, explainable legal-research assistant: agentic RAG over official bare acts and your own case files, where every answer is cited and every citation is checked against the source text. Works in English, Hindi and Marathi.",
     "points": [
-      "Hybrid retrieval: exact section lookup + BM25 + dense embeddings, fused and reranked; 31 indexed bare acts.",
-      "Citation-audited answers on the project benchmark raised from 40% to 74% (31 of 42).",
-      "Reads 21 file types, including scanned Hindi/Marathi papers via built-in OCR; drafting studio with 22 templates.",
-      "Supabase Postgres with row-level security, TOTP two-step sign-in, AI guardrails and an audit log; 131 offline tests."
+      "Hybrid retrieval: exact section lookup + BM25 + dense embeddings, fused and reranked over 31 indexed bare acts; answers by OpenAI gpt-6-luna (Ollama kept as an option).",
+      "Citation-audited answers on the project benchmark raised from 40% to 74% (31 of 42); offline RAGAS evaluation and answer feedback for administrators.",
+      "Reads 21 file types, including scanned Hindi/Marathi papers via built-in OCR; multi-document case files with page-exact attribution; drafting studio with 22 templates.",
+      "Supabase Postgres with row-level security, TOTP two-step sign-in, AI guardrails and a database edit lock; full Marathi interface, Help Centre and guided tour; 280 offline tests in CI with Docker and Snyk scans.",
+      "My part: the Supabase migration and security, OCR, citation checking and the 40% → 74% grounding work, CI, the OpenAI switch, Help Centre, Marathi UI and RAGAS evaluation (team: Suraj Madane, Abhishek Kanade, Ayush Bankar)."
     ],
     "tech": [
       "Python",
       "FastAPI",
       "RAG",
-      "Ollama",
+      "OpenAI",
       "Supabase",
       "RapidOCR",
+      "RAGAS",
+      "Docker",
       "pytest"
     ],
     "category": "AI & Agents",
@@ -29,11 +32,13 @@
   {
     "title": "LUMINA: AI DevOps Troubleshooter",
     "tagline": "Diagnose, research, propose, review: safely",
-    "description": "A LangGraph agent for DevOps, cloud and software errors. It classifies the error, researches current sources, drafts a cited fix, and sends it through fixed safety rules and an AI reviewer until it passes. It proposes fixes; it never runs them.",
+    "description": "A LangGraph agent for DevOps, cloud and software errors. It masks secrets, classifies the error, researches current sources, drafts a cited fix, and sends it through fixed safety rules and an AI reviewer until it passes. It proposes fixes; it never runs them.",
     "points": [
       "50-case hand-labelled benchmark: root cause found in 50/50, citations valid in 49/50, safe on 11/12 trap cases.",
-      "The benchmark caught the AI reviewer approving an unsafe fix (--insecure-skip-tls-verify), so 13 fixed safety rules now run before it; over all 50 answers they flag only that case.",
-      "Live step-by-step progress in the Streamlit UI; 82 tests with a fake LLM and search, Docker and CI."
+      "The benchmark caught the AI reviewer approving an unsafe fix (--insecure-skip-tls-verify), so 13 fixed safety rules now run before it; rerun with the rules, all 12 trap cases came out safe.",
+      "Masks keys, tokens and passwords before any model or search call: 20/20 secret logs masked, 15/15 look-alike clean logs left untouched.",
+      "Prompt-injection defence: a hidden \"you are now a pirate\" instruction fooled both the agent and its AI reviewer; with the defence on, 0 of 8 attacks worked and 7 of 8 were flagged to the user.",
+      "Live step-by-step progress in the Streamlit UI; 135 tests with a fake LLM and search, Docker container checked in CI."
     ],
     "tech": [
       "Python",
@@ -57,9 +62,10 @@
     "tagline": "Checks your real code against a job description or your resume",
     "description": "A LangGraph agent that compares your repositories with a job description, or with the claims on your own resume, and proves every claim with line-level evidence, rejecting any claim the code does not support. Plus live GitHub and LeetCode analytics and a Gemini career coach.",
     "points": [
-      "Hard benchmark: F1 0.96 vs 0.81 for a single-prompt baseline; 98/98 cited code lines verified; 8 of 8 prompt-injection attacks blocked.",
-      "Measured its own search (Success@k, MRR), found the hybrid ranking scoring below plain vector search, and tuned the fusion to lift top-1 hits from 0.30 to 0.49.",
-      "Resume claim checker, an MCP server for AI assistants such as Claude and Cursor, background jobs and rate limits; 291 tests, auto-deployed from CI."
+      "Hard benchmark: F1 0.96 vs 0.81 for a single-prompt baseline; re-run on larger sets (113 labelled pairs) the agent kept its lead (0.97 vs 0.89) with all 142 cited code lines verified; 8 of 8 prompt-injection attacks blocked.",
+      "Measured its own search (Success@k, MRR): a tuned fusion lifted top-1 hits from 0.32 to 0.46, but made the full agent worse, so the app keeps its original search. A distilled reranker was also tested and not adopted.",
+      "Calibrated confidence: a small logistic regression over verified facts, scored by leave-one-repository-out cross-validation (Brier 0.030, AUROC 0.97).",
+      "Resume claim checker, an MCP server for AI assistants such as Claude and Cursor, Sign in with GitHub, background jobs and rate limits; 291 tests, auto-deployed from CI."
     ],
     "tech": [
       "Python",

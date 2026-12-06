@@ -18,10 +18,12 @@
       "LangGraph",
       "RAG (hybrid retrieval)",
       "Gemini",
+      "OpenAI API",
       "Ollama",
       "MCP",
       "Pydantic",
       "Tavily",
+      "RAGAS",
       "Prompt Engineering",
       "n8n"
     ]
