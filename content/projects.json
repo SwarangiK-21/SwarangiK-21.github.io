@@ -6,8 +6,9 @@
     "points": [
       "Hybrid retrieval: exact section lookup + BM25 + dense embeddings, fused and reranked over 31 indexed bare acts; answers by OpenAI gpt-6-luna (Ollama kept as an option).",
       "Citation-audited answers on the project benchmark raised from 40% to 74% (31 of 42); offline RAGAS evaluation and answer feedback for administrators.",
+      "Verification without a language model: every answer and draft is checked against a case record built from the documents (parties, dated events, evidence on file), cited sections against the bare-act library and India Code, and named judgments against the Supreme Court register.",
       "Reads 21 file types, including scanned Hindi/Marathi papers via built-in OCR; multi-document case files with page-exact attribution; drafting studio with 22 templates.",
-      "Supabase Postgres with row-level security, TOTP two-step sign-in, AI guardrails and a database edit lock; full Marathi interface, Help Centre and guided tour; 280 offline tests in CI with Docker and Snyk scans.",
+      "Supabase Postgres with row-level security, TOTP two-step sign-in, AI guardrails and a database edit lock; full Marathi interface, Help Centre and guided tour; 280+ offline tests in CI with Docker and Snyk scans.",
       "My part: the Supabase migration and security, OCR, citation checking and the 40% → 74% grounding work, CI, the OpenAI switch, Help Centre, Marathi UI and RAGAS evaluation (team: Suraj Madane, Abhishek Kanade, Ayush Bankar)."
     ],
     "tech": [
