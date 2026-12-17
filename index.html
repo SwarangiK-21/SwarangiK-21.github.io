@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Swarangi Kothawade | Data Analytics, Data Engineering & AI</title>
-  <meta name="description" content="Portfolio of Swarangi Kothawade: B.Tech Computer Science (AI & Data Science), 2027, Pune, and former Data Analyst Intern at Krios Info Solutions. Data pipelines, Power BI and Tableau dashboards, agentic RAG systems and grounded LLM apps.">
+  <title>Swarangi Kothawade | Data Analytics · Data Engineering · AI</title>
+  <meta name="description" content="Portfolio of Swarangi Kothawade, final-year B.Tech Computer Science (AI & Data Science) student in Pune. Data pipelines, BI dashboards and grounded AI applications that are measured, tested and honest about their limits.">
   <meta name="author" content="Swarangi Kothawade">
   <meta name="theme-color" content="#070b16">
   <link rel="canonical" href="https://swarangik-21.github.io/">
 
   <!-- Social sharing previews (LinkedIn, WhatsApp, X) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Swarangi Kothawade | Data Analytics, Data Engineering & AI">
-  <meta property="og:description" content="Data pipelines, BI dashboards and grounded AI apps. B.Tech CSE (AI & Data Science) 2027, Pune. Former Data Analyst Intern at Krios.">
+  <meta property="og:title" content="Swarangi Kothawade | Data Analytics · Data Engineering · AI">
+  <meta property="og:description" content="Data pipelines, BI dashboards and grounded AI applications that are measured and tested. B.Tech CSE (AI & Data Science), Pune.">
   <meta property="og:url" content="https://swarangik-21.github.io/">
   <meta property="og:image" content="https://swarangik-21.github.io/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,6 +39,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#evals">Evals</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#education">Education</a></li>
@@ -46,6 +47,7 @@
         <li class="nav-resume"><a class="btn btn-small btn-primary" href="#resume">Resume</a></li>
       </ul>
       <div class="nav-actions">
+        <button class="kbd-btn" id="palette-open" type="button" aria-label="Open command palette (Ctrl+K)"><span class="kbd-icon" aria-hidden="true"></span><kbd data-kbd>Ctrl K</kbd></button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme"></button>
         <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"></button>
       </div>
@@ -54,7 +56,7 @@
 
   <main id="main">
     <!-- HOME -->
-    <section class="hero" id="home">
+    <section class="hero" id="home" data-rail="home">
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div class="hero-text">
@@ -72,6 +74,15 @@
         </div>
         <div class="hero-visual">
           <div class="avatar" data-avatar></div>
+          <!-- A small "notebook" that runs a few cells about me. Cells live in content/profile.json → notebook -->
+          <figure class="notebook" aria-label="Notebook summary">
+            <div class="nb-bar">
+              <span class="nb-file">swarangi.ipynb</span>
+              <span class="nb-kernel"><span class="nb-dot" aria-hidden="true"></span><span data-kernel>Python 3 · idle</span></span>
+            </div>
+            <div class="nb-cells" data-notebook></div>
+            <figcaption class="nb-foot" data-latest-commit></figcaption>
+          </figure>
           <p class="hero-location" data-location></p>
         </div>
       </div>
@@ -79,9 +90,9 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="section" id="about">
+    <section class="section" id="about" data-rail="About">
       <div class="container">
-        <header class="section-head reveal"><p class="section-kicker">01 · About</p><h2>About me</h2></header>
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">$</span> <span data-cmd>cat about.md</span></p><h2>About me</h2></header>
         <div class="about-grid">
           <div class="about-text reveal" data-about></div>
           <div class="stats reveal" data-highlights></div>
@@ -90,34 +101,55 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section class="section" id="experience">
+    <section class="section" id="experience" data-rail="Experience">
       <div class="container">
-        <header class="section-head reveal"><p class="section-kicker">02 · Experience</p><h2>Where I've worked</h2></header>
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">sql&gt;</span> <span data-cmd>SELECT role, company FROM experience;</span></p><h2>Where I've worked</h2></header>
         <ol class="timeline" data-experience></ol>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section class="section" id="projects">
+    <section class="section" id="projects" data-rail="Projects">
       <div class="container">
-        <header class="section-head reveal"><p class="section-kicker">03 · Projects</p><h2>Things I've built</h2></header>
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">$</span> <span data-cmd>ls ./projects --sort=impact</span></p><h2>Things I've built</h2></header>
         <div class="filters reveal" role="group" aria-label="Filter projects" data-filters></div>
         <div class="project-grid" data-projects></div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills">
+    <!-- EVALS & ACTIVITY -->
+    <section class="section" id="evals" data-rail="Evals">
       <div class="container">
-        <header class="section-head reveal"><p class="section-kicker">04 · Skills</p><h2>Tools &amp; technologies</h2></header>
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">$</span> <span data-cmd>python -m evals.report</span></p><h2>Measured, not claimed</h2>
+          <p class="section-sub">Results from each project's own benchmark. Every number links to the README where it is reported.</p></header>
+        <div class="eval-report card reveal" data-evals></div>
+
+        <div class="activity reveal" data-activity hidden>
+          <div class="activity-head">
+            <h3 class="sub-head"><span class="prompt">sql&gt;</span> SELECT day, contributions FROM github;</h3>
+            <p class="muted small" data-activity-updated></p>
+          </div>
+          <div class="activity-stats" data-activity-stats></div>
+          <div class="heatmap-wrap card">
+            <div class="heatmap" data-heatmap role="img"></div>
+            <div class="heatmap-legend" aria-hidden="true"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills" data-rail="Skills">
+      <div class="container">
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">&gt;&gt;&gt;</span> <span data-cmd>import toolkit; toolkit.list()</span></p><h2>Tools &amp; technologies</h2></header>
         <div class="skills-grid" data-skills></div>
       </div>
     </section>
 
     <!-- ACHIEVEMENTS & CERTIFICATIONS -->
-    <section class="section" id="achievements">
+    <section class="section" id="achievements" data-rail="Achievements">
       <div class="container">
-        <header class="section-head reveal"><p class="section-kicker">05 · Recognition</p><h2>Achievements &amp; certifications</h2></header>
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">sql&gt;</span> <span data-cmd>SELECT * FROM achievements;</span></p><h2>Achievements &amp; certifications</h2></header>
         <div class="recognition-grid">
           <div>
             <h3 class="sub-head reveal">Achievements</h3>
@@ -132,17 +164,17 @@
     </section>
 
     <!-- EDUCATION -->
-    <section class="section" id="education">
+    <section class="section" id="education" data-rail="Education">
       <div class="container">
-        <header class="section-head reveal"><p class="section-kicker">06 · Education</p><h2>Education</h2></header>
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">$</span> <span data-cmd>cat education.yaml</span></p><h2>Education</h2></header>
         <div class="edu-grid" data-education></div>
       </div>
     </section>
 
     <!-- RESUME -->
-    <section class="section" id="resume">
+    <section class="section" id="resume" data-rail="Resume">
       <div class="container">
-        <header class="section-head reveal"><p class="section-kicker">07 · Resume</p><h2>My resume</h2></header>
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">$</span> <span data-cmd>open resume.pdf</span></p><h2>My resume</h2></header>
         <div class="resume-card reveal">
           <div class="resume-info">
             <p>A one-page summary of my education, experience, projects and certifications.</p>
@@ -160,9 +192,9 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="section" id="contact">
+    <section class="section" id="contact" data-rail="Contact">
       <div class="container">
-        <header class="section-head reveal"><p class="section-kicker">08 · Contact</p><h2>Let's connect</h2></header>
+        <header class="section-head reveal"><p class="section-kicker"><span class="prompt">$</span> <span data-cmd>curl -X POST /api/contact</span></p><h2>Let's connect</h2></header>
         <div class="contact-grid">
           <div class="reveal">
             <p class="contact-message" data-contact-message></p>
@@ -182,15 +214,25 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span data-year></span> <span data-name></span>. Built with HTML, CSS &amp; JavaScript.</p>
+      <p>© <span data-year></span> <span data-name></span>. Built with HTML, CSS &amp; JavaScript · press <kbd data-kbd>Ctrl K</kbd> to jump anywhere.</p>
       <ul class="social-row small" data-socials aria-label="Profiles"></ul>
     </div>
   </footer>
+
+  <!-- Section progress rail (wide screens only) -->
+  <nav class="rail" aria-label="Page sections" data-rail-nav></nav>
 
   <button class="to-top icon-btn" id="to-top" type="button" aria-label="Back to top"></button>
 
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-body"></div>
+  </dialog>
+
+  <!-- Command palette: Ctrl+K / ⌘K / "/" -->
+  <dialog class="palette" id="palette" aria-label="Command palette">
+    <div class="palette-input"><span class="prompt" aria-hidden="true">&gt;</span><input type="text" placeholder="Type a command or search… (projects, email, theme)" aria-label="Search commands" autocomplete="off" spellcheck="false" data-palette-input></div>
+    <ul class="palette-list" role="listbox" data-palette-list></ul>
+    <p class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to run · <kbd>Esc</kbd> to close</p>
   </dialog>
 
   <noscript><p class="noscript">This portfolio needs JavaScript to show its content. Please enable it, or see my <a href="https://github.com/SwarangiK-21">GitHub</a> and <a href="https://www.linkedin.com/in/swarangikothawade/">LinkedIn</a>.</p></noscript>

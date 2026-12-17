@@ -4,7 +4,9 @@
    All text, links and images come from the files in /content.
    ========================================================== */
 
-const CONTENT_FILES = ['profile', 'experience', 'projects', 'skills', 'achievements', 'certifications', 'education'];
+const CONTENT_FILES = ['profile', 'experience', 'projects', 'skills', 'achievements', 'certifications', 'education', 'metrics'];
+// Written once a day by .github/workflows/github-data.yml. Optional: the site works without it.
+const GITHUB_FILE = 'content/github.json';
 
 /* ---------- Icons (inline SVG, no external requests) ---------- */
 const stroke = (paths) =>
@@ -41,6 +43,7 @@ const ICONS = {
   copy: stroke('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
   check: stroke('<path d="M20 6 9 17l-5-5"/>'),
   grad: stroke('<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'),
+  search: stroke('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'),
   briefcase: stroke('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'),
 };
 const icon = (name) => ICONS[name] || ICONS.code;
@@ -77,6 +80,27 @@ async function loadContent() {
   );
   return Object.fromEntries(entries);
 }
+
+async function loadGithub() {
+  try {
+    const res = await fetch(GITHUB_FILE, { cache: 'no-cache' });
+    return res.ok ? await res.json() : null;
+  } catch { return null; }
+}
+
+/* "3 days ago" style dates */
+function timeAgo(iso) {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (!Number.isFinite(s)) return '';
+  const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+  for (const [name, secs] of units) {
+    const n = Math.floor(s / secs);
+    if (n >= 1) return `${n} ${name}${n > 1 ? 's' : ''} ago`;
+  }
+  return 'just now';
+}
+const repoName = (url = '') => (url.match(/github\.com\/[^/]+\/([^/#?]+)/i) || [])[1] || '';
+const LANG_COLOR = { Python: '#3572A5', JavaScript: '#f1e05a', TypeScript: '#3178c6', 'Jupyter Notebook': '#DA5B0B', R: '#198CE7', HTML: '#e34c26' };
 
 /* ---------- Section renderers ---------- */
 function renderProfile(p, projects) {
@@ -126,6 +150,135 @@ function renderProfile(p, projects) {
   renderContact(p, socials);
 }
 
+/* ---------- Hero notebook ---------- */
+// Light syntax colouring for the short Python snippets in the notebook
+function highlightPy(code) {
+  return esc(code)
+    .replace(/(&#39;.*?&#39;|&quot;.*?&quot;)/g, '<span class="tk-str">$1</span>')
+    .replace(/\b(from|import|True|False|None)\b(?![^<]*<\/span>)/g, '<span class="tk-kw">$1</span>')
+    .replace(/(?<![\w#])(\d+(?:\.\d+)?)\b(?![^<]*<\/span>)/g, '<span class="tk-num">$1</span>')
+    .replace(/\b([a-z_]\w*)\.([a-z_]\w*)\b(?![^<]*<\/span>)/gi, '$1.<span class="tk-fn">$2</span>');
+}
+
+function renderNotebook(cells = []) {
+  const box = $('[data-notebook]');
+  if (!box || !cells.length) { box?.closest('.notebook')?.remove(); return; }
+  box.innerHTML = cells
+    .map(
+      (c, i) => `
+      <div class="nb-cell" data-cell>
+        <div class="nb-in"><span class="nb-n">In [${i + 1}]:</span><code data-code="${esc(c.code)}">${highlightPy(c.code)}</code></div>
+        ${c.out ? `<div class="nb-out"><span class="nb-n">Out[${i + 1}]:</span><code>${highlightPy(c.out)}</code></div>` : ''}
+      </div>`
+    )
+    .join('');
+  if (reducedMotion) return;
+
+  // "Run" the cells one after another: type the code, then show the output
+  const kernel = $('[data-kernel]');
+  const cellEls = $$('[data-cell]', box);
+  cellEls.forEach((el) => el.classList.add('pending'));
+  const run = async () => {
+    kernel.textContent = 'Python 3 · busy';
+    $('.notebook').classList.add('busy');
+    for (const el of cellEls) {
+      el.classList.remove('pending');
+      el.classList.add('running');
+      const code = $('[data-code]', el);
+      const text = code.dataset.code;
+      for (let i = 1; i <= text.length; i++) {
+        code.textContent = text.slice(0, i);
+        await new Promise((r) => setTimeout(r, 22 + Math.random() * 30));
+      }
+      code.innerHTML = highlightPy(text);
+      await new Promise((r) => setTimeout(r, 260));
+      el.classList.remove('running');
+      el.classList.add('done');
+    }
+    kernel.textContent = 'Python 3 · idle';
+    $('.notebook').classList.remove('busy');
+  };
+  setTimeout(run, 700);
+}
+
+function renderLatestCommit(gh) {
+  const foot = $('[data-latest-commit]');
+  const c = gh?.latestCommit;
+  if (!foot) return;
+  if (!c) { foot.remove(); return; }
+  foot.innerHTML = `<span class="nb-label">latest commit</span>
+    <a href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer"><code>${esc(c.sha)}</code></a>
+    <span class="nb-repo">${esc(c.repo)}</span><span class="muted">· ${esc(timeAgo(c.date))}</span>`;
+  foot.title = c.message;
+}
+
+/* ---------- Evals report & GitHub activity ---------- */
+function renderEvals(m) {
+  const box = $('[data-evals]');
+  const rows = m?.results || [];
+  if (!rows.length) { box.closest('section').querySelector('.section-head').remove(); box.remove(); return; }
+  const width = 46;
+  box.innerHTML = `
+    <div class="er-bar"><span class="er-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>evals/report.txt</span></div>
+    <div class="er-body">
+      <p class="er-cmd"><span class="prompt">$</span> python -m evals.report --all-projects</p>
+      <p class="er-meta muted">collected ${rows.length} results from ${new Set(rows.map((r) => r.project)).size} projects</p>
+      <ul class="er-list">
+        ${rows
+          .map((r) => {
+            const id = `${r.project.toLowerCase().replace(/\s+ai$/, '').replace(/\W+/g, '')}::${r.test}`;
+            const dots = '.'.repeat(Math.max(3, width - id.length));
+            return `<li>
+              <a class="er-row" href="${safeUrl(r.link)}" target="_blank" rel="noopener noreferrer" title="${esc(r.label)}: see the README">
+                <span class="er-id">${esc(id)}</span><span class="er-dots-fill" aria-hidden="true">${dots}</span>
+                <span class="er-val">${esc(r.value)}</span>${r.compare ? `<span class="er-cmp">(${esc(r.compare)})</span>` : ''}
+              </a>
+              <span class="er-label">${esc(r.label)}</span>
+            </li>`;
+          })
+          .join('')}
+      </ul>
+      <p class="er-summary"><span>${rows.length} measured</span> · ${esc(m.note || '')}</p>
+    </div>`;
+}
+
+function renderActivity(gh) {
+  const c = gh?.contributions;
+  const wrap = $('[data-activity]');
+  if (!c?.days?.length || !wrap) return;
+  wrap.hidden = false;
+  $('[data-activity-updated]').textContent = `Live from GitHub · refreshed ${timeAgo(gh.generated)}`;
+  const stats = [
+    [c.total.toLocaleString('en-IN'), 'contributions in the last year'],
+    [c.activeDays, 'active days'],
+    [`${c.longestStreak} days`, 'longest streak'],
+    [gh.publicRepos, 'public repositories'],
+  ];
+  $('[data-activity-stats]').innerHTML = stats
+    .map(([v, l]) => `<div class="card stat"><p class="stat-value gradient-text">${esc(v)}</p><p class="stat-label">${esc(l)}</p></div>`)
+    .join('');
+
+  // Weeks run left to right, Sunday at the top, like GitHub's calendar
+  const first = new Date(c.days[0].date + 'T00:00:00');
+  const pad = first.getDay();
+  const cells = Array(pad).fill('<i class="empty"></i>').concat(
+    c.days.map((d) => `<i class="l${d.level}" title="${d.count} contribution${d.count === 1 ? '' : 's'} on ${new Date(d.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}"></i>`)
+  );
+  const months = [];
+  let lastMonth = -1;
+  for (let w = 0; w * 7 < cells.length; w++) {
+    const day = c.days[Math.max(0, w * 7 - pad)];
+    const m = new Date(day.date + 'T00:00:00').getMonth();
+    if (m !== lastMonth) { months.push(`<span style="grid-column:${w + 1}">${new Date(day.date).toLocaleString('en', { month: 'short' })}</span>`); lastMonth = m; }
+  }
+  const map = $('[data-heatmap]');
+  map.setAttribute('aria-label', `${c.total} GitHub contributions in the last year`);
+  map.innerHTML = `<div class="hm-months">${months.join('')}</div><div class="hm-grid">${cells.join('')}</div>`;
+  // On small screens, start at the most recent weeks
+  const scroller = map.parentElement;
+  requestAnimationFrame(() => (scroller.scrollLeft = scroller.scrollWidth));
+}
+
 function renderContact(p, socials) {
   const c = p.contact || {};
   $('[data-contact-message]').textContent = c.message || '';
@@ -160,6 +313,11 @@ function renderContact(p, socials) {
     form.insertAdjacentHTML(
       'afterend',
       `<div class="card cta-panel reveal">
+        ${c.email ? `<pre class="request" aria-hidden="true"><span class="rq-method">POST</span> /api/contact
+{
+  <span class="tk-str">"to"</span>: <span class="tk-str">"${esc(c.email)}"</span>,
+  <span class="tk-str">"subject"</span>: <span class="tk-str">"Opportunity for Swarangi"</span>
+}</pre>` : ''}
         <h3>Have an opportunity in mind?</h3>
         <p>Send me an email and I'll get back to you.</p>
         ${c.email ? `<a class="btn btn-primary" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Hello Swarangi')}">${icon('email')} Email me</a>` : ''}
@@ -209,7 +367,19 @@ function projectLinks(p, index, withDetails) {
   ].join('');
 }
 
-function renderProjects(all) {
+/* Real repository details from github.json: language, stars, last push, CI badge */
+function repoMeta(p, gh) {
+  const r = gh?.repos?.[repoName(p.github)];
+  if (!r) return '';
+  const bits = [];
+  if (r.language) bits.push(`<span class="rm-lang"><i style="background:${LANG_COLOR[r.language] || 'var(--muted)'}"></i>${esc(r.language)}</span>`);
+  if (r.stars) bits.push(`<span title="GitHub stars">${icon('star')} ${r.stars}</span>`);
+  if (r.pushed) bits.push(`<span title="Last push to GitHub">pushed ${esc(timeAgo(r.pushed))}</span>`);
+  if (r.ci) bits.push(`<a class="rm-ci" href="${safeUrl(r.ci.url)}" target="_blank" rel="noopener noreferrer" title="Continuous integration status"><img src="${safeUrl(r.ci.badge)}" alt="CI status" height="20" loading="lazy"></a>`);
+  return `<div class="repo-meta">${bits.join('')}</div>`;
+}
+
+function renderProjects(all, gh) {
   const projects = all
     .filter((p) => p.show !== false)
     .sort((a, b) => (b.featured === true) - (a.featured === true));
@@ -235,6 +405,7 @@ function renderProjects(all) {
           ${p.tagline ? `<p class="project-tagline">${esc(p.tagline)}</p>` : ''}
           <p class="project-desc">${esc(p.description)}</p>
           <div class="tags">${(p.tech || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          ${repoMeta(p, gh)}
           <div class="project-links">${projectLinks(p, i, true)}</div>
         </div>
       </article>`
@@ -266,8 +437,16 @@ function renderProjects(all) {
       <p>${esc(p.description)}</p>
       ${p.points?.length ? `<ul class="bullets">${p.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>` : ''}
       <div class="tags">${(p.tech || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      ${repoMeta(p, gh)}
       <div class="project-links">${projectLinks(p, 0, false) || '<p class="small">Code and demo links coming soon.</p>'}</div>`;
     dialog.showModal();
+  });
+  // Let the command palette open a project's details too
+  document.addEventListener('openproject', (e) => {
+    const i = projects.findIndex((p) => p.title === e.detail);
+    if (i < 0) return;
+    const btn = $(`[data-open-project="${i}"]`);
+    btn?.click();
   });
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog || e.target.closest('[data-close-dialog]')) dialog.close();
@@ -350,8 +529,13 @@ function initHeroCanvas() {
   if (!canvas || reducedMotion) return;
   const ctx = canvas.getContext('2d');
   let w, h, nodes, running = true, raf;
-  const color = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2dd4bf';
+  const cssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+  const color = () => cssVar('--accent', '#2dd4bf');
   let accent = color();
+  let packetColor = cssVar('--highlight', '#f5b14c');
+  // "Data packets" that travel along the links, like records moving through a pipeline
+  let packets = [];
+  const MAX_PACKETS = 14;
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -369,10 +553,12 @@ function initHeroCanvas() {
       if (n.y < 0 || n.y > h) n.vy *= -1;
     }
     ctx.strokeStyle = accent; ctx.fillStyle = accent;
+    const edges = [];
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d = Math.hypot(dx, dy);
         if (d < 130) {
+          if (d > 60) edges.push([i, j]);
           ctx.globalAlpha = (1 - d / 130) * 0.35;
           ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
         }
@@ -380,12 +566,36 @@ function initHeroCanvas() {
       ctx.globalAlpha = 0.7;
       ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, 1.6, 0, Math.PI * 2); ctx.fill();
     }
+
+    // Spawn, move and draw the packets; a packet hops on to a neighbouring link when it arrives
+    if (packets.length < MAX_PACKETS && edges.length && Math.random() < 0.08) {
+      const [a, b] = edges[(Math.random() * edges.length) | 0];
+      packets.push({ a, b, t: 0, speed: 0.006 + Math.random() * 0.008, hops: 2 + ((Math.random() * 3) | 0) });
+    }
+    ctx.fillStyle = packetColor;
+    packets = packets.filter((pk) => {
+      const A = nodes[pk.a], B = nodes[pk.b];
+      if (!A || !B || Math.hypot(A.x - B.x, A.y - B.y) > 130) return false;
+      pk.t += pk.speed;
+      if (pk.t >= 1) {
+        if (--pk.hops <= 0) return false;
+        const next = edges.filter(([i, j]) => (i === pk.b || j === pk.b) && i !== pk.a && j !== pk.a);
+        if (!next.length) return false;
+        const [i, j] = next[(Math.random() * next.length) | 0];
+        pk.a = pk.b; pk.b = i === pk.b ? j : i; pk.t = 0;
+        return true;
+      }
+      const x = A.x + (B.x - A.x) * pk.t, y = A.y + (B.y - A.y) * pk.t;
+      ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(x, y, 2.1, 0, Math.PI * 2); ctx.fill();
+      return true;
+    });
     ctx.globalAlpha = 1;
     if (running) raf = requestAnimationFrame(draw);
   };
   resize(); draw();
   window.addEventListener('resize', resize);
-  document.addEventListener('themechange', () => (accent = color()));
+  document.addEventListener('themechange', () => { accent = color(); packetColor = cssVar('--highlight', '#f5b14c'); });
   // Pause the animation when the hero is off screen, to save battery
   new IntersectionObserver(([entry]) => {
     const wasRunning = running;
@@ -494,6 +704,129 @@ function initCopy() {
   });
 }
 
+/* Section titles are short commands that type themselves in when they scroll into view */
+function initCommands() {
+  const cmds = $$('[data-cmd]');
+  if (reducedMotion || !('IntersectionObserver' in window)) return;
+  cmds.forEach((el) => {
+    el.dataset.full = el.textContent;
+    el.textContent = '';
+    el.classList.add('typing-cmd');
+  });
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      const el = entry.target, text = el.dataset.full;
+      let i = 0;
+      const tick = () => {
+        el.textContent = text.slice(0, ++i);
+        if (i < text.length) setTimeout(tick, 28);
+        else el.classList.remove('typing-cmd');
+      };
+      setTimeout(tick, 150);
+    }),
+    { threshold: 0.6 }
+  );
+  cmds.forEach((el) => io.observe(el));
+}
+
+/* Ctrl+K / ⌘K / "/" command palette */
+function initPalette(c) {
+  const dlg = $('#palette');
+  const input = $('[data-palette-input]');
+  const list = $('[data-palette-list]');
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  setAll('data-kbd', (el) => (el.textContent = isMac ? '⌘ K' : 'Ctrl K'));
+  $('.kbd-icon').innerHTML = icon('search');
+  $('#palette-open').setAttribute('aria-label', `Open command palette (${isMac ? '⌘K' : 'Ctrl+K'})`);
+
+  const go = (id) => () => { const el = document.getElementById(id); el && !el.hidden && el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }); };
+  const open = (url) => () => window.open(url, '_blank', 'noopener');
+  const p = c?.profile || {};
+  const email = p.contact?.email;
+  const commands = [
+    ...$$('main section[id]')
+      .filter((s) => !s.hidden && s.id !== 'home')
+      .map((s) => ({ group: 'Go to', label: s.dataset.rail || s.id, hint: `#${s.id}`, run: go(s.id) })),
+    { group: 'Go to', label: 'Top of the page', hint: '#home', run: go('home') },
+    ...(c?.projects || []).filter((x) => x.show !== false).map((x) => ({ group: 'Projects', label: x.title, hint: x.category, run: () => document.dispatchEvent(new CustomEvent('openproject', { detail: x.title })) })),
+    ...(p.socials || []).filter((s) => s.url && s.icon !== 'email').map((s) => ({ group: 'Links', label: `Open ${s.name}`, hint: s.url.replace(/^https?:\/\/(www\.)?/, ''), run: open(s.url) })),
+    ...(email ? [
+      { group: 'Contact', label: 'Copy email address', hint: email, run: async () => { try { await navigator.clipboard.writeText(email); toast('Email address copied'); } catch { location.href = `mailto:${email}`; } } },
+      { group: 'Contact', label: 'Write me an email', hint: 'mailto', run: () => (location.href = `mailto:${email}`) },
+    ] : []),
+    ...(p.resume?.file ? [{ group: 'Contact', label: 'Download resume', hint: 'PDF', run: () => window.open(p.resume.file, '_blank') }] : []),
+    { group: 'Settings', label: 'Toggle light / dark theme', hint: 'theme', run: () => $('#theme-toggle').click() },
+  ];
+
+  let shown = [], active = 0;
+  const render = () => {
+    const q = input.value.trim().toLowerCase();
+    shown = commands.filter((cmd) => !q || `${cmd.group} ${cmd.label} ${cmd.hint}`.toLowerCase().includes(q));
+    active = Math.min(active, Math.max(0, shown.length - 1));
+    let lastGroup = '';
+    list.innerHTML = shown.length
+      ? shown.map((cmd, i) => {
+          const head = cmd.group !== lastGroup ? `<li class="pl-group" role="presentation">${esc((lastGroup = cmd.group))}</li>` : '';
+          return `${head}<li class="pl-item" role="option" id="pl-${i}" data-i="${i}" aria-selected="${i === active}"><span>${esc(cmd.label)}</span><span class="pl-hint">${esc(cmd.hint || '')}</span></li>`;
+        }).join('')
+      : '<li class="pl-empty">No matches. Try "projects", "email" or "theme".</li>';
+    input.setAttribute('aria-activedescendant', shown.length ? `pl-${active}` : '');
+    $(`#pl-${active}`, list)?.scrollIntoView({ block: 'nearest' });
+  };
+  const runAt = (i) => { const cmd = shown[i]; if (!cmd) return; dlg.close(); setTimeout(cmd.run, 60); };
+  const show = () => { if (dlg.open) return; input.value = ''; active = 0; render(); dlg.showModal(); input.focus(); };
+
+  $('#palette-open').addEventListener('click', show);
+  document.addEventListener('keydown', (e) => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); dlg.open ? dlg.close() : show(); }
+    else if (e.key === '/' && !typing && !dlg.open) { e.preventDefault(); show(); }
+  });
+  input.addEventListener('input', () => { active = 0; render(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % Math.max(1, shown.length); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + shown.length) % Math.max(1, shown.length); render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); runAt(active); }
+  });
+  list.addEventListener('click', (e) => { const li = e.target.closest('[data-i]'); li && runAt(Number(li.dataset.i)); });
+  list.addEventListener('mousemove', (e) => {
+    const li = e.target.closest('[data-i]');
+    if (li && Number(li.dataset.i) !== active) { active = Number(li.dataset.i); $$('.pl-item', list).forEach((x) => x.setAttribute('aria-selected', String(x === li))); }
+  });
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+}
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.body.append(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 1800);
+}
+
+/* A slim "pipeline" of section nodes on the right edge; nodes fill in as you scroll past */
+function initRail() {
+  const nav = $('[data-rail-nav]');
+  const sections = $$('main section[data-rail]').filter((s) => !s.hidden);
+  nav.innerHTML = `<span class="rail-line"><span class="rail-fill"></span></span>` + sections
+    .map((s) => `<a href="#${s.id}" class="rail-node" data-for="${s.id}"><span class="rail-label">${esc(s.id === 'home' ? 'Start' : s.dataset.rail)}</span></a>`)
+    .join('');
+  const nodes = $$('.rail-node', nav);
+  const fill = $('.rail-fill', nav);
+  const update = () => {
+    const mid = window.innerHeight * 0.45;
+    let current = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) current = i; });
+    nodes.forEach((n, i) => { n.classList.toggle('passed', i < current); n.classList.toggle('current', i === current); });
+    fill.style.transform = `scaleY(${sections.length > 1 ? current / (sections.length - 1) : 0})`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 function initContactForm(form, email) {
   const status = $('.form-status', form);
   form.addEventListener('submit', async (e) => {
@@ -516,11 +849,17 @@ function initContactForm(form, email) {
   initTheme();
   initNav();
   initCopy();
+  let c = null;
   try {
-    const c = await loadContent();
+    const [content, gh] = await Promise.all([loadContent(), loadGithub()]);
+    c = content;
     renderProfile(c.profile, c.projects);
+    renderNotebook(c.profile.notebook);
+    renderLatestCommit(gh);
     renderExperience(c.experience);
-    renderProjects(c.projects);
+    renderProjects(c.projects, gh);
+    renderEvals(c.metrics);
+    renderActivity(gh);
     renderSkills(c.skills);
     renderAchievements(c.achievements, c.certifications);
     renderEducation(c.education);
@@ -530,5 +869,8 @@ function initContactForm(form, email) {
     $('main').insertAdjacentHTML('afterbegin', `<p class="load-error">Sorry, the portfolio content couldn't load. ${esc(err.message)}</p>`);
   }
   initReveal();
+  initCommands();
+  initRail();
+  initPalette(c);
   initHeroCanvas();
 })();

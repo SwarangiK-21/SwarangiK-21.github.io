@@ -13,6 +13,28 @@
   "location": "Pune, Maharashtra, India",
   "photo": "assets/img/profile.jpg",
   "openTo": "Open to Data Analyst, Data Engineer and AI/ML roles · Graduating 2027",
+  "notebook": [
+    {
+      "code": "from swarangi import profile",
+      "out": ""
+    },
+    {
+      "code": "profile.focus",
+      "out": "['Data Analytics', 'Data Engineering', 'AI']"
+    },
+    {
+      "code": "profile.experience[0]",
+      "out": "'Data Analyst Intern · Krios Info Solutions · May–Nov 2026'"
+    },
+    {
+      "code": "profile.measured()",
+      "out": "{'CodeSynapse F1': 0.96, 'NyaySutra cited answers': '40% → 74%', 'LUMINA root cause': '50/50'}"
+    },
+    {
+      "code": "profile.status",
+      "out": "'Open to work · graduating 2027'"
+    }
+  ],
   "about": [
     "I'm a final-year Computer Science (AI & Data Science) student at Pimpri Chinchwad University, Pune, graduating in 2027 with a CGPA of 8.3. From May to November 2026 I worked as a Data Analyst Intern at Krios Info Solutions, building Tableau and Power BI dashboards for enterprise clients and the Python and SQL pipelines that clean and validate the data behind them.",
     "Outside work I build end-to-end projects: data pipelines and BI dashboards, agentic AI with LangGraph, hybrid retrieval (BM25 + dense + reranking) with citation checking, FastAPI backends on PostgreSQL / Supabase, and full-stack apps deployed to the cloud. I care about measuring what I build: benchmarks, automated tests, CI and honest notes on limitations.",

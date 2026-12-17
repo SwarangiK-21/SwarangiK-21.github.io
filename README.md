@@ -119,6 +119,27 @@ In `profile.json` → `socials`. An empty `"url": ""` hides that link. Available
 
 When it's empty, the site shows an **Email me** button instead.
 
+### Edit the hero notebook
+
+In `profile.json` → `notebook`: each cell has `code` (the line typed after `In [n]:`) and `out`
+(the result shown after `Out[n]:`, or `""` for none). Keep them short and true.
+
+### Edit the evaluation results ("Measured, not claimed")
+
+`content/metrics.json` → `results`. Each row has `project`, `test` (short id), `label`, `value`,
+an optional `compare` (e.g. `"baseline 0.81"`) and `link` to where the README reports it.
+Only add numbers your project READMEs actually report.
+
+### GitHub activity and repo details (automatic)
+
+`content/github.json` is written by `scripts/update_github_data.py`. The **Update GitHub data**
+workflow runs it every morning and commits only when something changed; you can also run it from
+the **Actions** tab. Don't edit this file by hand.
+
+### Command palette
+
+Visitors can press **Ctrl K** (⌘K on Mac) or **/** to jump to any section or project.
+
 ### Change colours
 
 Open `css/styles.css`. The first two blocks hold every colour, one for dark mode and one for light mode.
