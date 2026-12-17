@@ -181,7 +181,7 @@
     "image": "",
     "status": "",
     "featured": false,
-    "show": true
+    "show": false
   },
   {
     "title": "EduFlow ERP",
@@ -205,7 +205,7 @@
     "image": "",
     "status": "In progress",
     "featured": false,
-    "show": true
+    "show": false
   },
   {
     "title": "KavachAI",
@@ -228,7 +228,7 @@
     "image": "",
     "status": "",
     "featured": false,
-    "show": true
+    "show": false
   },
   {
     "title": "Project Drishti",
@@ -251,7 +251,7 @@
     "image": "",
     "status": "",
     "featured": false,
-    "show": true
+    "show": false
   },
   {
     "title": "Stakeholder Insights Dashboard",
@@ -271,7 +271,7 @@
     "image": "",
     "status": "",
     "featured": false,
-    "show": true
+    "show": false
   },
   {
     "title": "Road Accident Analysis",
@@ -291,7 +291,7 @@
     "image": "",
     "status": "",
     "featured": false,
-    "show": true
+    "show": false
   },
   {
     "title": "Coffee Shop Sales EDA",
@@ -314,7 +314,7 @@
     "image": "assets/img/projects/coffee-shop-eda.png",
     "status": "",
     "featured": false,
-    "show": true
+    "show": false
   },
   {
     "title": "Secure Tool",
@@ -334,6 +334,6 @@
     "image": "",
     "status": "",
     "featured": false,
-    "show": true
+    "show": false
   }
 ]
