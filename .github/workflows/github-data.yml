@@ -1,4 +1,4 @@
-# Refreshes content/github.json (contribution heatmap, repo details, latest commit) once a day.
+# Refreshes content/github.json (repo details and latest commit) once a day.
 # Free on public repositories. Run it by hand from the Actions tab with "Run workflow".
 name: Update GitHub data
 

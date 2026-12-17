@@ -4,7 +4,6 @@ Runs every day from .github/workflows/github-data.yml, and can be run by hand:
     python scripts/update_github_data.py
 
 It records:
-  - the contribution calendar for the last year (the green squares on the GitHub profile)
   - each public repository's language, stars, last push and CI workflow badge
   - the most recent commit, shown in the hero "notebook"
 
@@ -31,40 +30,6 @@ def get(url, accept="application/vnd.github+json"):
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
         return r.read().decode("utf-8")
 
-
-def contributions():
-    html = get(f"https://github.com/users/{USER}/contributions", accept="text/html")
-    cells = {}
-    for td in re.findall(r"<td[^>]*data-date[^>]*>", html):
-        cid = re.search(r'id="([^"]+)"', td).group(1)
-        cells[cid] = {
-            "date": re.search(r'data-date="([^"]+)"', td).group(1),
-            "level": int(re.search(r'data-level="(\d)"', td).group(1)),
-            "count": 0,
-        }
-    for cid, text in re.findall(r'<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)</tool-tip>', html):
-        m = re.match(r"\s*([\d,]+) contributions?", text)
-        if cid in cells and m:
-            cells[cid]["count"] = int(m.group(1).replace(",", ""))
-    days = sorted(cells.values(), key=lambda d: d["date"])
-
-    longest = run = 0
-    for d in days:
-        run = run + 1 if d["count"] else 0
-        longest = max(longest, run)
-    current = 0
-    for d in reversed(days):
-        if d["count"]:
-            current += 1
-        elif current or d is not days[-1]:  # today may still be empty
-            break
-    return {
-        "total": sum(d["count"] for d in days),
-        "activeDays": sum(1 for d in days if d["count"]),
-        "longestStreak": longest,
-        "currentStreak": current,
-        "days": days,
-    }
 
 
 def repos():
@@ -115,12 +80,10 @@ def main():
         "generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "publicRepos": len(repo_map),
         "latestCommit": latest_commit(repo_map),
-        "contributions": contributions(),
         "repos": repo_map,
     }
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    c = data["contributions"]
-    print(f"Wrote {OUT.name}: {c['total']} contributions, {len(repo_map)} repos, latest {data['latestCommit']}")
+    print(f"Wrote {OUT.name}: {len(repo_map)} repos, latest {data['latestCommit']}")
 
 
 if __name__ == "__main__":

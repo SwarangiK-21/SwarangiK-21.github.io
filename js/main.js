@@ -4,7 +4,7 @@
    All text, links and images come from the files in /content.
    ========================================================== */
 
-const CONTENT_FILES = ['profile', 'experience', 'projects', 'skills', 'achievements', 'certifications', 'education', 'metrics'];
+const CONTENT_FILES = ['profile', 'experience', 'projects', 'skills', 'achievements', 'certifications', 'education'];
 // Written once a day by .github/workflows/github-data.yml. Optional: the site works without it.
 const GITHUB_FILE = 'content/github.json';
 
@@ -212,72 +212,6 @@ function renderLatestCommit(gh) {
   foot.title = c.message;
 }
 
-/* ---------- Evals report & GitHub activity ---------- */
-function renderEvals(m) {
-  const box = $('[data-evals]');
-  const rows = m?.results || [];
-  if (!rows.length) { box.closest('section').querySelector('.section-head').remove(); box.remove(); return; }
-  const width = 46;
-  box.innerHTML = `
-    <div class="er-bar"><span class="er-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>evals/report.txt</span></div>
-    <div class="er-body">
-      <p class="er-cmd"><span class="prompt">$</span> python -m evals.report --all-projects</p>
-      <p class="er-meta muted">collected ${rows.length} results from ${new Set(rows.map((r) => r.project)).size} projects</p>
-      <ul class="er-list">
-        ${rows
-          .map((r) => {
-            const id = `${r.project.toLowerCase().replace(/\s+ai$/, '').replace(/\W+/g, '')}::${r.test}`;
-            const dots = '.'.repeat(Math.max(3, width - id.length));
-            return `<li>
-              <a class="er-row" href="${safeUrl(r.link)}" target="_blank" rel="noopener noreferrer" title="${esc(r.label)}: see the README">
-                <span class="er-id">${esc(id)}</span><span class="er-dots-fill" aria-hidden="true">${dots}</span>
-                <span class="er-val">${esc(r.value)}</span>${r.compare ? `<span class="er-cmp">(${esc(r.compare)})</span>` : ''}
-              </a>
-              <span class="er-label">${esc(r.label)}</span>
-            </li>`;
-          })
-          .join('')}
-      </ul>
-      <p class="er-summary"><span>${rows.length} measured</span> · ${esc(m.note || '')}</p>
-    </div>`;
-}
-
-function renderActivity(gh) {
-  const c = gh?.contributions;
-  const wrap = $('[data-activity]');
-  if (!c?.days?.length || !wrap) return;
-  wrap.hidden = false;
-  $('[data-activity-updated]').textContent = `Live from GitHub · refreshed ${timeAgo(gh.generated)}`;
-  const stats = [
-    [c.total.toLocaleString('en-IN'), 'contributions in the last year'],
-    [c.activeDays, 'active days'],
-    [`${c.longestStreak} days`, 'longest streak'],
-    [gh.publicRepos, 'public repositories'],
-  ];
-  $('[data-activity-stats]').innerHTML = stats
-    .map(([v, l]) => `<div class="card stat"><p class="stat-value gradient-text">${esc(v)}</p><p class="stat-label">${esc(l)}</p></div>`)
-    .join('');
-
-  // Weeks run left to right, Sunday at the top, like GitHub's calendar
-  const first = new Date(c.days[0].date + 'T00:00:00');
-  const pad = first.getDay();
-  const cells = Array(pad).fill('<i class="empty"></i>').concat(
-    c.days.map((d) => `<i class="l${d.level}" title="${d.count} contribution${d.count === 1 ? '' : 's'} on ${new Date(d.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}"></i>`)
-  );
-  const months = [];
-  let lastMonth = -1;
-  for (let w = 0; w * 7 < cells.length; w++) {
-    const day = c.days[Math.max(0, w * 7 - pad)];
-    const m = new Date(day.date + 'T00:00:00').getMonth();
-    if (m !== lastMonth) { months.push(`<span style="grid-column:${w + 1}">${new Date(day.date).toLocaleString('en', { month: 'short' })}</span>`); lastMonth = m; }
-  }
-  const map = $('[data-heatmap]');
-  map.setAttribute('aria-label', `${c.total} GitHub contributions in the last year`);
-  map.innerHTML = `<div class="hm-months">${months.join('')}</div><div class="hm-grid">${cells.join('')}</div>`;
-  // On small screens, start at the most recent weeks
-  const scroller = map.parentElement;
-  requestAnimationFrame(() => (scroller.scrollLeft = scroller.scrollWidth));
-}
 
 function renderContact(p, socials) {
   const c = p.contact || {};
@@ -858,8 +792,6 @@ function initContactForm(form, email) {
     renderLatestCommit(gh);
     renderExperience(c.experience);
     renderProjects(c.projects, gh);
-    renderEvals(c.metrics);
-    renderActivity(gh);
     renderSkills(c.skills);
     renderAchievements(c.achievements, c.certifications);
     renderEducation(c.education);
