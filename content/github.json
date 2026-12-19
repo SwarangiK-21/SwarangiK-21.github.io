@@ -1,6 +1,6 @@
 {
  "user": "SwarangiK-21",
- "generated": "2026-12-18T08:34:32+00:00",
+ "generated": "2026-12-19T08:14:33+00:00",
  "publicRepos": 16,
  "latestCommit": {
   "repo": "NyaySutra-AI",
@@ -10,6 +10,13 @@
   "url": "https://github.com/SwarangiK-21/NyaySutra-AI/commit/15b16b75db3376231f609b90beb6d72c6f08845f"
  },
  "repos": {
+  "SwarangiK-21.github.io": {
+   "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
+   "language": "JavaScript",
+   "stars": 0,
+   "pushed": "2026-12-18T08:34:34Z",
+   "ci": null
+  },
   "NyaySutra-AI": {
    "url": "https://github.com/SwarangiK-21/NyaySutra-AI",
    "language": "Python",
@@ -19,13 +26,6 @@
     "badge": "https://github.com/SwarangiK-21/NyaySutra-AI/workflows/CI/badge.svg",
     "url": "https://github.com/SwarangiK-21/NyaySutra-AI/actions/workflows/ci.yml"
    }
-  },
-  "SwarangiK-21.github.io": {
-   "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
-   "language": "JavaScript",
-   "stars": 0,
-   "pushed": "2026-12-17T12:41:22Z",
-   "ci": null
   },
   "SwarangiK-21": {
    "url": "https://github.com/SwarangiK-21/SwarangiK-21",
