@@ -1,20 +1,20 @@
 {
  "user": "SwarangiK-21",
- "generated": "2026-12-25T09:16:49+00:00",
+ "generated": "2026-12-26T08:51:50+00:00",
  "publicRepos": 16,
  "latestCommit": {
   "repo": "NyaySutra-AI",
-  "sha": "37c2225",
-  "message": "Merge pull request #26 from SwarangiK-21/feature/react-research",
-  "date": "2026-12-24T09:41:47Z",
-  "url": "https://github.com/SwarangiK-21/NyaySutra-AI/commit/37c2225dc9372bc1e22da1a5918ed051f4a04e2c"
+  "sha": "21ca242",
+  "message": "Merge pull request #31 from SwarangiK-21/fix/verification-table-acts",
+  "date": "2026-12-25T14:55:06Z",
+  "url": "https://github.com/SwarangiK-21/NyaySutra-AI/commit/21ca242293fe67934038431c533f2e4529faea71"
  },
  "repos": {
   "NyaySutra-AI": {
    "url": "https://github.com/SwarangiK-21/NyaySutra-AI",
    "language": "Python",
    "stars": 4,
-   "pushed": "2026-12-24T09:41:48Z",
+   "pushed": "2026-12-25T14:55:06Z",
    "ci": {
     "badge": "https://github.com/SwarangiK-21/NyaySutra-AI/workflows/CI/badge.svg",
     "url": "https://github.com/SwarangiK-21/NyaySutra-AI/actions/workflows/ci.yml"
@@ -24,7 +24,7 @@
    "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
    "language": "JavaScript",
    "stars": 0,
-   "pushed": "2026-12-24T09:03:50Z",
+   "pushed": "2026-12-25T09:16:51Z",
    "ci": null
   },
   "SwarangiK-21": {
