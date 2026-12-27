@@ -1,20 +1,27 @@
 {
  "user": "SwarangiK-21",
- "generated": "2026-12-26T08:51:50+00:00",
- "publicRepos": 16,
+ "generated": "2026-12-27T09:06:14+00:00",
+ "publicRepos": 17,
  "latestCommit": {
-  "repo": "NyaySutra-AI",
-  "sha": "21ca242",
-  "message": "Merge pull request #31 from SwarangiK-21/fix/verification-table-acts",
-  "date": "2026-12-25T14:55:06Z",
-  "url": "https://github.com/SwarangiK-21/NyaySutra-AI/commit/21ca242293fe67934038431c533f2e4529faea71"
+  "repo": "studio",
+  "sha": "c575fc2",
+  "message": "Show the Aarsa salon demo on the studio page",
+  "date": "2026-12-27T08:28:57Z",
+  "url": "https://github.com/SwarangiK-21/studio/commit/c575fc237f0dd14be870677571ca9bc71c9b2b2a"
  },
  "repos": {
+  "studio": {
+   "url": "https://github.com/SwarangiK-21/studio",
+   "language": "HTML",
+   "stars": 0,
+   "pushed": "2026-12-27T08:28:59Z",
+   "ci": null
+  },
   "NyaySutra-AI": {
    "url": "https://github.com/SwarangiK-21/NyaySutra-AI",
    "language": "Python",
    "stars": 4,
-   "pushed": "2026-12-25T14:55:06Z",
+   "pushed": "2026-12-27T07:45:08Z",
    "ci": {
     "badge": "https://github.com/SwarangiK-21/NyaySutra-AI/workflows/CI/badge.svg",
     "url": "https://github.com/SwarangiK-21/NyaySutra-AI/actions/workflows/ci.yml"
@@ -24,7 +31,7 @@
    "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
    "language": "JavaScript",
    "stars": 0,
-   "pushed": "2026-12-25T09:16:51Z",
+   "pushed": "2026-12-26T08:51:52Z",
    "ci": null
   },
   "SwarangiK-21": {
