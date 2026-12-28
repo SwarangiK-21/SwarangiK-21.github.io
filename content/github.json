@@ -1,27 +1,27 @@
 {
  "user": "SwarangiK-21",
- "generated": "2026-12-27T09:06:14+00:00",
+ "generated": "2026-12-28T10:02:12+00:00",
  "publicRepos": 17,
  "latestCommit": {
   "repo": "studio",
-  "sha": "c575fc2",
-  "message": "Show the Aarsa salon demo on the studio page",
-  "date": "2026-12-27T08:28:57Z",
-  "url": "https://github.com/SwarangiK-21/studio/commit/c575fc237f0dd14be870677571ca9bc71c9b2b2a"
+  "sha": "c6c268e",
+  "message": "Show the Hasu dental demo on the studio page",
+  "date": "2026-12-28T10:00:15Z",
+  "url": "https://github.com/SwarangiK-21/studio/commit/c6c268e1ee21fea34376220906ffc8bad7ffabbf"
  },
  "repos": {
   "studio": {
    "url": "https://github.com/SwarangiK-21/studio",
    "language": "HTML",
    "stars": 0,
-   "pushed": "2026-12-27T08:28:59Z",
+   "pushed": "2026-12-28T10:00:20Z",
    "ci": null
   },
   "NyaySutra-AI": {
    "url": "https://github.com/SwarangiK-21/NyaySutra-AI",
    "language": "Python",
    "stars": 4,
-   "pushed": "2026-12-27T07:45:08Z",
+   "pushed": "2026-12-28T09:14:48Z",
    "ci": {
     "badge": "https://github.com/SwarangiK-21/NyaySutra-AI/workflows/CI/badge.svg",
     "url": "https://github.com/SwarangiK-21/NyaySutra-AI/actions/workflows/ci.yml"
@@ -31,7 +31,7 @@
    "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
    "language": "JavaScript",
    "stars": 0,
-   "pushed": "2026-12-26T08:51:52Z",
+   "pushed": "2026-12-27T09:06:16Z",
    "ci": null
   },
   "SwarangiK-21": {
