@@ -1,20 +1,27 @@
 {
  "user": "SwarangiK-21",
- "generated": "2026-12-28T10:02:12+00:00",
+ "generated": "2026-12-29T09:48:45+00:00",
  "publicRepos": 17,
  "latestCommit": {
   "repo": "studio",
-  "sha": "c6c268e",
-  "message": "Show the Hasu dental demo on the studio page",
-  "date": "2026-12-28T10:00:15Z",
-  "url": "https://github.com/SwarangiK-21/studio/commit/c6c268e1ee21fea34376220906ffc8bad7ffabbf"
+  "sha": "a8f0dd0",
+  "message": "Add Sohala, a 3D wedding invitation demo",
+  "date": "2026-12-28T15:58:28Z",
+  "url": "https://github.com/SwarangiK-21/studio/commit/a8f0dd08b36d8d0a6d6f4c35f15f28b208931304"
  },
  "repos": {
   "studio": {
    "url": "https://github.com/SwarangiK-21/studio",
    "language": "HTML",
    "stars": 0,
-   "pushed": "2026-12-28T10:00:20Z",
+   "pushed": "2026-12-28T15:58:34Z",
+   "ci": null
+  },
+  "SwarangiK-21.github.io": {
+   "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
+   "language": "JavaScript",
+   "stars": 0,
+   "pushed": "2026-12-28T10:02:14Z",
    "ci": null
   },
   "NyaySutra-AI": {
@@ -26,13 +33,6 @@
     "badge": "https://github.com/SwarangiK-21/NyaySutra-AI/workflows/CI/badge.svg",
     "url": "https://github.com/SwarangiK-21/NyaySutra-AI/actions/workflows/ci.yml"
    }
-  },
-  "SwarangiK-21.github.io": {
-   "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
-   "language": "JavaScript",
-   "stars": 0,
-   "pushed": "2026-12-27T09:06:16Z",
-   "ci": null
   },
   "SwarangiK-21": {
    "url": "https://github.com/SwarangiK-21/SwarangiK-21",
