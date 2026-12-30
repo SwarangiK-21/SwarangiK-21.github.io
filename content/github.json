@@ -1,38 +1,38 @@
 {
  "user": "SwarangiK-21",
- "generated": "2026-12-29T09:48:45+00:00",
+ "generated": "2026-12-30T09:40:05+00:00",
  "publicRepos": 17,
  "latestCommit": {
-  "repo": "studio",
-  "sha": "a8f0dd0",
-  "message": "Add Sohala, a 3D wedding invitation demo",
-  "date": "2026-12-28T15:58:28Z",
-  "url": "https://github.com/SwarangiK-21/studio/commit/a8f0dd08b36d8d0a6d6f4c35f15f28b208931304"
+  "repo": "NyaySutra-AI",
+  "sha": "bcff9a7",
+  "message": "Merge pull request #38 from SwarangiK-21/fix/exact-wording-and-atrocities-act",
+  "date": "2026-12-29T16:31:47Z",
+  "url": "https://github.com/SwarangiK-21/NyaySutra-AI/commit/bcff9a74b3897b2c91fa302c0a4b6eb69ce5ecdd"
  },
  "repos": {
+  "NyaySutra-AI": {
+   "url": "https://github.com/SwarangiK-21/NyaySutra-AI",
+   "language": "Python",
+   "stars": 4,
+   "pushed": "2026-12-29T16:31:47Z",
+   "ci": {
+    "badge": "https://github.com/SwarangiK-21/NyaySutra-AI/workflows/CI/badge.svg",
+    "url": "https://github.com/SwarangiK-21/NyaySutra-AI/actions/workflows/ci.yml"
+   }
+  },
   "studio": {
    "url": "https://github.com/SwarangiK-21/studio",
    "language": "HTML",
    "stars": 0,
-   "pushed": "2026-12-28T15:58:34Z",
+   "pushed": "2026-12-29T10:23:24Z",
    "ci": null
   },
   "SwarangiK-21.github.io": {
    "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
    "language": "JavaScript",
    "stars": 0,
-   "pushed": "2026-12-28T10:02:14Z",
+   "pushed": "2026-12-29T09:48:47Z",
    "ci": null
-  },
-  "NyaySutra-AI": {
-   "url": "https://github.com/SwarangiK-21/NyaySutra-AI",
-   "language": "Python",
-   "stars": 4,
-   "pushed": "2026-12-28T09:14:48Z",
-   "ci": {
-    "badge": "https://github.com/SwarangiK-21/NyaySutra-AI/workflows/CI/badge.svg",
-    "url": "https://github.com/SwarangiK-21/NyaySutra-AI/actions/workflows/ci.yml"
-   }
   },
   "SwarangiK-21": {
    "url": "https://github.com/SwarangiK-21/SwarangiK-21",
