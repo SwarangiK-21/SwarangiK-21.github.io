@@ -1,20 +1,20 @@
 {
  "user": "SwarangiK-21",
- "generated": "2026-12-31T09:40:11+00:00",
+ "generated": "2027-01-01T09:58:09+00:00",
  "publicRepos": 17,
  "latestCommit": {
   "repo": "NyaySutra-AI",
-  "sha": "63da39a",
-  "message": "Merge pull request #39 from SwarangiK-21/docs/refresh-images-and-architecture",
-  "date": "2026-12-30T15:15:26Z",
-  "url": "https://github.com/SwarangiK-21/NyaySutra-AI/commit/63da39aa8c35a057ace5c7e8bf87ed0596da813b"
+  "sha": "cdae3c2",
+  "message": "Merge pull request #40 from SwarangiK-21/fix/app-name-and-help-arrows",
+  "date": "2026-12-31T14:24:06Z",
+  "url": "https://github.com/SwarangiK-21/NyaySutra-AI/commit/cdae3c271c3f3a0cefef9bede4a60ade00f142ab"
  },
  "repos": {
   "NyaySutra-AI": {
    "url": "https://github.com/SwarangiK-21/NyaySutra-AI",
    "language": "Python",
    "stars": 4,
-   "pushed": "2026-12-31T05:25:54Z",
+   "pushed": "2026-12-31T14:24:06Z",
    "ci": {
     "badge": "https://github.com/SwarangiK-21/NyaySutra-AI/workflows/CI/badge.svg",
     "url": "https://github.com/SwarangiK-21/NyaySutra-AI/actions/workflows/ci.yml"
@@ -24,7 +24,7 @@
    "url": "https://github.com/SwarangiK-21/SwarangiK-21.github.io",
    "language": "JavaScript",
    "stars": 0,
-   "pushed": "2026-12-30T09:40:08Z",
+   "pushed": "2026-12-31T09:40:12Z",
    "ci": null
   },
   "studio": {
